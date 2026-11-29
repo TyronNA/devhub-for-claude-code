@@ -22,7 +22,9 @@ Run every step in order from the repo root. Stop at the first failure and report
 7. **Package.** `npm run package` → `dev-hub-claude-codex-X.Y.Z.vsix` at the repo root (gitignored).
 8. **GitHub release.**
    `gh release create vX.Y.Z dev-hub-claude-codex-X.Y.Z.vsix --title vX.Y.Z --notes "<the CHANGELOG section>"`
-9. **Verify.** `gh release view vX.Y.Z` lists the `.vsix` asset. Optionally install it:
-   `code --install-extension dev-hub-claude-codex-X.Y.Z.vsix --force`, then **Developer: Reload Window**.
+9. **Verify.** `gh release view vX.Y.Z` lists the `.vsix` asset. To try it, use a throwaway profile
+   (`code --profile devhub-release-test --install-extension dev-hub-claude-codex-X.Y.Z.vsix`), never
+   the daily one, and never under a changed `publisher` — `package-vsix.js` refuses anything but
+   `tyronna`, because the id is what VS Code upgrades by.
 
 Never force-push `main` or move an existing tag — people may already have installed that version.
